@@ -40,7 +40,7 @@ The manuscript describes **10,851 image–expression–mask triplets** across **
 
 **[Download DroneRIS.zip from Google Drive](https://drive.google.com/file/d/1bgE3XX192pZ4l6NpVN2WDiv4olWkADgK/view?usp=sharing)**
 
-This RIS-LAD-derived release contains **10,851 image–expression–mask triplets**, **2,082 images**, and **8 categories**. The train / validation / test splits contain **7,596 / 1,085 / 2,170 triplets**, respectively (approximately 7:1:2).
+Although DroneRIS and RIS-LAD are both derived from the publicly available CO-Drone dataset, they are two distinct datasets independently constructed using different image subsets and separately prepared annotations. Specifically, DroneRIS comprises 10,851 image–referring expression–mask triplets collected from 2,082 images across 8 object categories. The triplets are divided into 7,596, 1,085, and 2,170 samples for training, validation, and testing, respectively, following an approximately 7:1:2 ratio. In contrast to RIS-LAD, which focuses on conventional single-target referring image segmentation, DroneRIS is designed to support generalized referring expression segmentation (GRES), covering single-target, multi-target, and no-target scenarios. It also addresses challenging characteristics of low-altitude UAV imagery, such as small objects and densely distributed targets.
 
 ## Overview
 
