@@ -15,34 +15,15 @@
 
 **[Dataset Download](https://drive.google.com/file/d/19fPBB3EHeat7bckpau0UvSKN-OuWcg7P/view?usp=drive_link)**
 
-[Dataset](#dataset) &nbsp;·&nbsp; [Benchmark Comparison](#construction-of-the-droneris-dataset-and-its-relationship-to-related-benchmarks) &nbsp;·&nbsp; [Overview](#overview) &nbsp;·&nbsp; [Method](#method) &nbsp;·&nbsp; [Results](#results) &nbsp;·&nbsp; [Getting Started](#getting-started) &nbsp;·&nbsp; [Code Guide](#code-guide)
+[DroneRIS Dataset](#construction-of-the-droneris-dataset-and-its-relationship-to-related-benchmarks) &nbsp;·&nbsp; [Overview](#overview) &nbsp;·&nbsp; [Method](#method) &nbsp;·&nbsp; [Results](#results) &nbsp;·&nbsp; [Getting Started](#getting-started) &nbsp;·&nbsp; [Code Guide](#code-guide)
 
 </div>
 
 ---
 
-## Dataset
-
-**DroneRIS** is a fine-grained benchmark for referring image segmentation in low-altitude UAV imagery. Each image is paired with a natural-language description and a binary mask of the referred instance. Small, densely distributed objects, varying viewpoints, and nighttime scenes make precise target grounding challenging.
-
-The manuscript describes **10,851 image–expression–mask triplets** across **eight categories**, with an approximate **7:1:2 train / validation / test split**. Source videos are kept disjoint across splits. The annotation pipeline combines box-prompted SAM 2 masks, multimodal description generation, and manual verification.
-
-| Property | Description |
-| :--- | :--- |
-| Image source | CO-Drone UAV videos |
-| Categories | People, car, motor, bicycle, tricycle, truck, bus, boat |
-| Source patch size | 1080 × 1080 |
-| Viewing angles | 30°–90°, with daytime and nighttime scenes |
-| Small-object coverage | More than 90% of instances occupy less than 10% of the image |
-| Split policy | Approximately 7:1:2, with source-video separation |
-
-### Download the dataset
-
-📥 **[Download DroneRIS.zip from Google Drive](https://drive.google.com/file/d/19fPBB3EHeat7bckpau0UvSKN-OuWcg7P/view?usp=drive_link)**
-
----
-
 ## Construction of the DroneRIS Dataset and Its Relationship to Related Benchmarks
+
+> 📥 **Download Dataset:** [**Download DroneRIS.zip from Google Drive**](https://drive.google.com/file/d/19fPBB3EHeat7bckpau0UvSKN-OuWcg7P/view?usp=drive_link)
 
 Existing remote sensing and aerial Referring Image Segmentation (RIS) datasets are predominantly captured from high-altitude satellites or kilometer-altitude helicopters. Because they feature relatively fixed viewpoints, large target scales, and uniform lighting conditions, they fail to reflect key challenges of real-world low-altitude Unmanned Aerial Vehicle (UAV) operations—namely varying pitch angles, complex day–night illumination, and dense distributions of tiny objects. To bridge this gap, we construct **DroneRIS**, a fine-grained RIS benchmark tailored for low-altitude urban scenes. Curated manually from the upstream UAV detection repository **CO-Drone**, DroneRIS comprises **2,082** high-resolution (`1080 × 1080`) image patches covering continuous viewpoint variations from `30°` to `90°` as well as nighttime road scenes, yielding **10,851** image–text–mask triplets across **8** categories: *people*, *car*, *motor*, *bicycle*, *tricycle*, *truck*, *bus*, and *boat*. In our annotation pipeline, oriented bounding boxes first prompt **SAM-2** to generate pixel-level instance masks; **GPT 5.6** then drafts appearance and spatial-location descriptions from both box-overlaid full views and local target crops; finally, every mask and referring expression is manually verified and refined instance by instance. The dataset is split into training, validation, and test sets at an approximate ratio of **7 : 1 : 2**, with over **99.5%** of non-empty target masks occupying less than **10%** of the total image area.
 
