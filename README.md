@@ -4,18 +4,10 @@
 
 ### Multi-scale Interaction and Adaptive Weighting<br>for Referring Image Segmentation in Low-altitude UAV Imagery
 
-**Shuo Zhang · Quanzhen Chen · Haoyu Pan · Ming Li · Zizhu Fan · Qi Wu**
-
-**Global context. Local detail. Adaptive target discrimination.**
-
 ![Task](https://img.shields.io/badge/Task-Referring_Image_Segmentation-2563eb?style=flat-square)
 ![Domain](https://img.shields.io/badge/Domain-Low--Altitude_UAV-0f766e?style=flat-square)
 ![Framework](https://img.shields.io/badge/Framework-PyTorch-ee4c2c?style=flat-square&logo=pytorch&logoColor=white)
 ![Encoders](https://img.shields.io/badge/Encoders-Swin--B_%2B_BERT-7c3aed?style=flat-square)
-
-**[Dataset Download](https://drive.google.com/file/d/19fPBB3EHeat7bckpau0UvSKN-OuWcg7P/view?usp=drive_link)**
-
-[DroneRIS Dataset](#construction-of-the-droneris-dataset-and-its-relationship-to-related-benchmarks) &nbsp;·&nbsp; [Overview](#overview) &nbsp;·&nbsp; [Method](#method) &nbsp;·&nbsp; [Results](#results) &nbsp;·&nbsp; [Getting Started](#getting-started) &nbsp;·&nbsp; [Code Guide](#code-guide)
 
 </div>
 
