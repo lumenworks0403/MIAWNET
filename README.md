@@ -13,7 +13,7 @@
 ![Framework](https://img.shields.io/badge/Framework-PyTorch-ee4c2c?style=flat-square&logo=pytorch&logoColor=white)
 ![Encoders](https://img.shields.io/badge/Encoders-Swin--B_%2B_BERT-7c3aed?style=flat-square)
 
-**[Dataset Download](https://drive.google.com/file/d/1bgE3XX192pZ4l6NpVN2WDiv4olWkADgK/view?usp=sharing)**
+**[Dataset Download](https://drive.google.com/file/d/19fPBB3EHeat7bckpau0UvSKN-OuWcg7P/view?usp=drive_link)**
 
 [Dataset](#dataset) &nbsp;·&nbsp; [Overview](#overview) &nbsp;·&nbsp; [Method](#method) &nbsp;·&nbsp; [Results](#results) &nbsp;·&nbsp; [Getting Started](#getting-started) &nbsp;·&nbsp; [Code Guide](#code-guide)
 
@@ -38,7 +38,7 @@ The manuscript describes **10,851 image–expression–mask triplets** across **
 
 ### Download the dataset
 
-**[Download DroneRIS.zip from Google Drive](https://drive.google.com/file/d/1bgE3XX192pZ4l6NpVN2WDiv4olWkADgK/view?usp=sharing)**
+**[Download DroneRIS.zip from Google Drive](https://drive.google.com/file/d/19fPBB3EHeat7bckpau0UvSKN-OuWcg7P/view?usp=drive_link)**
 
 Although DroneRIS and RIS-LAD are both derived from the publicly available CO-Drone dataset, they are two distinct datasets independently constructed using different image subsets and separately prepared annotations. Specifically, DroneRIS comprises 10,851 image–referring expression–mask triplets collected from 2,082 images across 8 object categories. The triplets are divided into 7,596, 1,085, and 2,170 samples for training, validation, and testing, respectively, following an approximately 7:1:2 ratio. In contrast to RIS-LAD, which focuses on conventional single-target referring image segmentation, DroneRIS is designed to support generalized referring expression segmentation (GRES), covering single-target, multi-target, and no-target scenarios. It also addresses challenging characteristics of low-altitude UAV imagery, such as small objects and densely distributed targets.
 
