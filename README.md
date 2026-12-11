@@ -169,19 +169,13 @@ data/droneris/
     └── test.jsonl
 ```
 
-One JSONL record describes one image–expression pair and the referred instance mask:
+Each JSONL record specifies an image, a referring expression, and its target binary mask:
 
 ```json
-{"id":"video03_frame001_car02","image":"images/video03/frame001.jpg","mask":"masks/video03/frame001_car02.png","text":"The white car next to the bus.","video_id":"video03"}
+{"id":"sample_0001","image":"images/0001.jpg","mask":"masks/0001.png","text":"The white car next to the bus."}
 ```
 
-Masks use background 0 and foreground 1 or 255. Image and mask dimensions must match. Paths are relative to `data.root`, or absolute. Check masks and source-video separation before training:
-
-```bash
-python -m miawnet.check_data --root data/droneris \
-  --manifests annotations/train.jsonl annotations/val.jsonl annotations/test.jsonl \
-  --require-video-ids
-```
+Masks use background 0 and foreground 1 or 255 (with all-zero empty masks for no-target queries). Image and mask dimensions must match, and paths may be relative to `data.root` or absolute.
 
 <details>
 <summary><b>Convert RefCOCO or RefCOCO+ annotations</b></summary>
@@ -270,7 +264,6 @@ MIAWNet/
 │   ├── train.py               # Training CLI entry point
 │   ├── evaluate.py            # Evaluation CLI entry point
 │   ├── predict.py             # Prediction CLI entry point
-│   ├── check_data.py          # Data audit CLI entry point
 │   └── convert_refcoco.py     # RefCOCO conversion CLI entry point
 ├── scripts/                   # Linux launch scripts
 ├── tests/                     # Numerical and integration checks

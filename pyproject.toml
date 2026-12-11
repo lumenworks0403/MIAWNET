@@ -21,7 +21,6 @@ miawnet-train = "miawnet.train:main"
 miawnet-evaluate = "miawnet.evaluate:main"
 miawnet-predict = "miawnet.predict:main"
 miawnet-convert-refcoco = "miawnet.convert_refcoco:main"
-miawnet-check-data = "miawnet.check_data:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
