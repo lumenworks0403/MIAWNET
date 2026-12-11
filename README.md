@@ -25,6 +25,16 @@
 
 > 📥 **Download Dataset:** [**Download DroneRIS.zip from Google Drive**](https://drive.google.com/file/d/19fPBB3EHeat7bckpau0UvSKN-OuWcg7P/view?usp=drive_link)
 
+<p align="center">
+  <img src="assets/droneris_fig1_stats.png" width="92%" alt="Figure 1: Sample task-type distribution and cross-category joint referring statistics"/>
+  <br/>
+  <em><b>Figure 1:</b> Comparison of sample task-type distributions between RIS-LAD and DroneRIS, along with cross-category joint referring statistics.</em>
+</p>
+
+<p align="center">
+  <img src="assets/droneris_fig2_samples.png" width="95%" alt="Qualitative sample comparison between RIS-LAD and DroneRIS"/>
+</p>
+
 Existing remote sensing and aerial Referring Image Segmentation (RIS) datasets are predominantly captured from high-altitude satellites or kilometer-altitude helicopters. Because they feature relatively fixed viewpoints, large target scales, and uniform lighting conditions, they fail to reflect key challenges of real-world low-altitude Unmanned Aerial Vehicle (UAV) operations—namely varying pitch angles, complex day–night illumination, and dense distributions of tiny objects. To bridge this gap, we construct **DroneRIS**, a fine-grained RIS benchmark tailored for low-altitude urban scenes. Curated manually from the upstream UAV detection repository **CO-Drone**, DroneRIS comprises **2,082** high-resolution (`1080 × 1080`) image patches covering continuous viewpoint variations from `30°` to `90°` as well as nighttime road scenes, yielding **10,851** image–text–mask triplets across **8** categories: *people*, *car*, *motor*, *bicycle*, *tricycle*, *truck*, *bus*, and *boat*. In our annotation pipeline, oriented bounding boxes first prompt **SAM-2** to generate pixel-level instance masks; **GPT 5.6** then drafts appearance and spatial-location descriptions from both box-overlaid full views and local target crops; finally, every mask and referring expression is manually verified and refined instance by instance. The dataset is split into training, validation, and test sets at an approximate ratio of **7 : 1 : 2**, with over **99.5%** of non-empty target masks occupying less than **10%** of the total image area.
 
 Notably, although both **DroneRIS** and **RIS-LAD** draw raw imagery from **CO-Drone**, they are independently constructed on distinct curated image subsets, with independent annotation pipelines and task formulations. In vision–language research, whether two datasets are independent depends on sample composition, annotation protocols, and task definitions rather than whether they share an upstream image source—just as **RefCOCO**, **RefCOCO+**, **RefCOCOg**, and **gRefCOCO** all originate from **MS COCO** and share underlying bounding-box annotations, yet serve as independent standard benchmarks due to their distinct linguistic constraints and referring setups. Sharing upstream raw images and foundational auxiliary tools does not imply duplicate samples or annotations.
@@ -40,16 +50,6 @@ In terms of task paradigm and annotation content, **RIS-LAD** targets convention
 | **Single-Target Samples** | 13,871 (100.0%) | 7,595 (70.0%) |
 | **Multi-Target Samples (Same- / Cross-Cat.)** | 0 (0.0%) | 1,628 (15.0%; 1,104 same-cat. + 524 cross-cat.) |
 | **No-Target Samples (Empty Mask)** | 0 (0.0%) | 1,628 (15.0%) |
-
-<p align="center">
-  <img src="assets/droneris_fig1_stats.png" width="92%" alt="Figure 1: Sample task-type distribution and cross-category joint referring statistics"/>
-  <br/>
-  <em><b>Figure 1:</b> Comparison of sample task-type distributions between RIS-LAD and DroneRIS, along with cross-category joint referring statistics.</em>
-</p>
-
-<p align="center">
-  <img src="assets/droneris_fig2_samples.png" width="95%" alt="Qualitative sample comparison between RIS-LAD and DroneRIS"/>
-</p>
 
 ## Overview
 
