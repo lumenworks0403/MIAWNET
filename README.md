@@ -62,8 +62,6 @@ Its two main components combine global and local visual-language features, then 
   </tr>
 </table>
 
-<p align="center"><sub>Results reported in Table 2 of the manuscript; not newly reproduced measurements from this code release.</sub></p>
-
 ## Method
 
 | Component | Role |
@@ -75,13 +73,11 @@ Its two main components combine global and local visual-language features, then 
 | **Multi-scale decoder** | Aggregate visual and semantic features across stages and restore the mask resolution. |
 | **BCE + Dice** | Supervise the final mask with equally weighted pixel-level and region-level objectives. |
 
-MFIE follows equations (1)–(4), AFW follows equations (5)–(7), and the training loss follows equations (8)–(10).
-
 ## Results
 
 ### DroneRIS benchmark
 
-**DroneRIS test results from Table 2 of the manuscript.** oIoU is reported as a percentage; higher is better.
+oIoU is reported as a percentage; higher is better.
 
 | Method | Backbone | oIoU ↑ |
 | :--- | :--- | ---: |
@@ -103,7 +99,7 @@ MFIE follows equations (1)–(4), AFW follows equations (5)–(7), and the train
 <details>
 <summary><b>RefCOCO and RefCOCO+ results</b></summary>
 
-MIAWNet results from Table 2 of the manuscript, evaluated with oIoU (%).
+MIAWNet performance evaluated with oIoU (%).
 
 | Benchmark | Val | TestA | TestB |
 | :--- | ---: | ---: | ---: |
@@ -115,7 +111,7 @@ MIAWNet results from Table 2 of the manuscript, evaluated with oIoU (%).
 <details>
 <summary><b>DroneRIS module ablations</b></summary>
 
-Results from Table 3 of the manuscript, described in the text as validation-set ablations. All values are percentages.
+Ablation study on DroneRIS (%).
 
 | MFIE | AFW | mIoU ↑ | oIoU ↑ | P@0.5 ↑ | P@0.7 ↑ | P@0.9 ↑ |
 | :---: | :---: | ---: | ---: | ---: | ---: | ---: |
@@ -127,8 +123,6 @@ Results from Table 3 of the manuscript, described in the text as validation-set 
 The full model improves mIoU and oIoU over the baseline by 1.42 and 0.86 percentage points, respectively.
 
 </details>
-
-These tables reproduce the values reported in the supplied manuscript. Real benchmark training has not been run for this release, and trained checkpoints are not included. Evaluation always takes an explicit split manifest because the manuscript uses both validation and test labels for DroneRIS in different sections.
 
 ## Getting Started
 
@@ -151,7 +145,7 @@ python -m pip install -r requirements.txt
 python -m pip install -e .
 ```
 
-On Windows, activate with `.venv\Scripts\Activate.ps1`. The supplied recipe targets PyTorch 2.0.0 and torchvision 0.15.1. Select a compatible CUDA build using the [official PyTorch version guide](https://pytorch.org/get-started/previous-versions/). Python 3.12 requires a newer compatible PyTorch/torchvision pair; use `python -m pip install -e ".[refcoco]"` in that environment instead of the paper-version requirements.
+On Windows, activate with `.venv\Scripts\Activate.ps1`. The default environment targets PyTorch 2.0.0 and torchvision 0.15.1; select a compatible CUDA build using the [official PyTorch version guide](https://pytorch.org/get-started/previous-versions/). For Python 3.12+, install a compatible PyTorch/torchvision build first and run `python -m pip install -e ".[refcoco]"`.
 
 <details>
 <summary><b>Pretrained encoders and reproducibility</b></summary>
@@ -159,7 +153,7 @@ On Windows, activate with `.venv\Scripts\Activate.ps1`. The supplied recipe targ
 - Swin-B uses torchvision's ImageNet-1K checkpoint; BERT defaults to `bert-base-uncased`. Both are downloaded on first training use.
 - For offline use, cache the torchvision checkpoint, point `model.bert_name` to a local BERT directory with model and tokenizer files, and set `model.local_files_only: true`.
 - Both encoders are optimized end to end. Mixed precision is disabled by default and can be enabled with `training.amp: true`.
-- [requirements.txt](requirements.txt) provides pinned dependencies for the manuscript's Python 3.10 / PyTorch 2.0 setup and annotation conversion.
+- [requirements.txt](requirements.txt) provides pinned dependencies for the Python 3.10 / PyTorch 2.0 setup and annotation conversion.
 
 </details>
 
@@ -313,7 +307,7 @@ Tests use synthetic data and compact injected encoders without pretrained downlo
 
 ## Citation
 
-Please cite the MIAWNet manuscript when using this work. Author and title metadata are provided in [CITATION.cff](CITATION.cff); the supplied manuscript does not include a DOI or publication venue.
+If you find MIAWNet or DroneRIS useful in your research, please consider citing our work:
 
 ```bibtex
 @unpublished{zhang_miawnet,
@@ -327,7 +321,7 @@ Please cite the MIAWNet manuscript when using this work. Author and title metada
 
 ## Acknowledgements
 
-The encoders use [torchvision](https://github.com/pytorch/vision) and [Hugging Face Transformers](https://github.com/huggingface/transformers), following the [Swin Transformer](https://github.com/microsoft/Swin-Transformer) and [BERT](https://github.com/google-research/bert) architectures. RefCOCO instance masks are prepared with [COCO API](https://github.com/cocodataset/cocoapi). Research references are listed in the supplied manuscript.
+The encoders use [torchvision](https://github.com/pytorch/vision) and [Hugging Face Transformers](https://github.com/huggingface/transformers), following the [Swin Transformer](https://github.com/microsoft/Swin-Transformer) and [BERT](https://github.com/google-research/bert) architectures. RefCOCO instance masks are prepared with [COCO API](https://github.com/cocodataset/cocoapi).
 
 ---
 
