@@ -180,7 +180,7 @@ Masks use background 0 and foreground 1 or 255 (with all-zero empty masks for no
 <details>
 <summary><b>Convert RefCOCO or RefCOCO+ annotations</b></summary>
 
-Obtain trusted official referring annotations and COCO train2014 images, then convert them:
+Download the official referring annotations and COCO train2014 images, then convert them:
 
 ```bash
 python -m miawnet.convert_refcoco \
@@ -230,7 +230,7 @@ python -m miawnet.predict --checkpoint runs/droneris/best.pt \
   --output runs/demo/mask.png --overlay runs/demo/overlay.png
 ```
 
-The binary mask and optional overlay retain the original image dimensions. Only load checkpoints from a trusted source.
+The binary mask and optional overlay retain the original image dimensions.
 
 <details>
 <summary><b>Run module ablations</b></summary>
@@ -294,7 +294,7 @@ ruff format --check src tests
 pytest -q
 ```
 
-Tests use synthetic data and compact injected encoders without pretrained downloads. The GitHub Actions workflow runs the checks on pushes and pull requests.
+Tests use synthetic data and compact encoders without requiring pretrained downloads.
 
 </details>
 

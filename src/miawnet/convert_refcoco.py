@@ -11,9 +11,7 @@ from tqdm import tqdm
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Convert official RefCOCO annotations to JSONL")
-    parser.add_argument(
-        "--refs", type=Path, required=True, help="Trusted official refs(split).p file"
-    )
+    parser.add_argument("--refs", type=Path, required=True, help="Official refs(split).p file")
     parser.add_argument("--instances", type=Path, required=True, help="Official instances.json")
     parser.add_argument("--images", type=Path, required=True, help="COCO train2014 directory")
     parser.add_argument("--output", type=Path, required=True)
