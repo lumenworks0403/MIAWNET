@@ -15,7 +15,7 @@
 
 **[Dataset Download](https://drive.google.com/file/d/19fPBB3EHeat7bckpau0UvSKN-OuWcg7P/view?usp=drive_link)**
 
-[Dataset](#dataset) &nbsp;·&nbsp; [Overview](#overview) &nbsp;·&nbsp; [Method](#method) &nbsp;·&nbsp; [Results](#results) &nbsp;·&nbsp; [Getting Started](#getting-started) &nbsp;·&nbsp; [Code Guide](#code-guide)
+[Dataset](#dataset) &nbsp;·&nbsp; [Benchmark Comparison](#construction-of-the-droneris-dataset-and-its-relationship-to-related-benchmarks) &nbsp;·&nbsp; [Overview](#overview) &nbsp;·&nbsp; [Method](#method) &nbsp;·&nbsp; [Results](#results) &nbsp;·&nbsp; [Getting Started](#getting-started) &nbsp;·&nbsp; [Code Guide](#code-guide)
 
 </div>
 
@@ -38,9 +38,37 @@ The manuscript describes **10,851 image–expression–mask triplets** across **
 
 ### Download the dataset
 
-**[Download DroneRIS.zip from Google Drive](https://drive.google.com/file/d/19fPBB3EHeat7bckpau0UvSKN-OuWcg7P/view?usp=drive_link)**
+📥 **[Download DroneRIS.zip from Google Drive](https://drive.google.com/file/d/19fPBB3EHeat7bckpau0UvSKN-OuWcg7P/view?usp=drive_link)**
 
-Although DroneRIS and RIS-LAD are both derived from the publicly available CO-Drone dataset, they are two distinct datasets independently constructed using different image subsets and separately prepared annotations. Specifically, DroneRIS comprises 10,851 image–referring expression–mask triplets collected from 2,082 images across 8 object categories. The triplets are divided into 7,596, 1,085, and 2,170 samples for training, validation, and testing, respectively, following an approximately 7:1:2 ratio. In contrast to RIS-LAD, which focuses on conventional single-target referring image segmentation, DroneRIS is designed to support generalized referring expression segmentation (GRES), covering single-target, multi-target, and no-target scenarios. It also addresses challenging characteristics of low-altitude UAV imagery, such as small objects and densely distributed targets.
+---
+
+## Construction of the DroneRIS Dataset and Its Relationship to Related Benchmarks
+
+Existing remote sensing and aerial Referring Image Segmentation (RIS) datasets are predominantly captured from high-altitude satellites or kilometer-altitude helicopters. Because they feature relatively fixed viewpoints, large target scales, and uniform lighting conditions, they fail to reflect key challenges of real-world low-altitude Unmanned Aerial Vehicle (UAV) operations—namely varying pitch angles, complex day–night illumination, and dense distributions of tiny objects. To bridge this gap, we construct **DroneRIS**, a fine-grained RIS benchmark tailored for low-altitude urban scenes. Curated manually from the upstream UAV detection repository **CO-Drone**, DroneRIS comprises **2,082** high-resolution (`1080 × 1080`) image patches covering continuous viewpoint variations from `30°` to `90°` as well as nighttime road scenes, yielding **10,851** image–text–mask triplets across **8** categories: *people*, *car*, *motor*, *bicycle*, *tricycle*, *truck*, *bus*, and *boat*. In our annotation pipeline, oriented bounding boxes first prompt **SAM-2** to generate pixel-level instance masks; **GPT 5.6** then drafts appearance and spatial-location descriptions from both box-overlaid full views and local target crops; finally, every mask and referring expression is manually verified and refined instance by instance. The dataset is split into training, validation, and test sets at an approximate ratio of **7 : 1 : 2**, with over **99.5%** of non-empty target masks occupying less than **10%** of the total image area.
+
+Notably, although both **DroneRIS** and **RIS-LAD** draw raw imagery from **CO-Drone**, they are independently constructed on distinct curated image subsets, with independent annotation pipelines and task formulations. In vision–language research, whether two datasets are independent depends on sample composition, annotation protocols, and task definitions rather than whether they share an upstream image source—just as **RefCOCO**, **RefCOCO+**, **RefCOCOg**, and **gRefCOCO** all originate from **MS COCO** and share underlying bounding-box annotations, yet serve as independent standard benchmarks due to their distinct linguistic constraints and referring setups. Sharing upstream raw images and foundational auxiliary tools does not imply duplicate samples or annotations.
+
+In terms of task paradigm and annotation content, **RIS-LAD** targets conventional **single-target referring segmentation**, restricting all **13,871** samples to a strict one-text-to-one-instance mapping. By contrast, **DroneRIS** addresses **complex referring scenarios** aligned with real-world low-altitude perception, encompassing **single-target (7,595 triplets, 70.0%)**, **multi-target (1,628 triplets, 15.0%)**, and **no-target (1,628 triplets, 15.0%)** cases. Specifically, the multi-target subset includes not only same-category multi-instance references (1,104 triplets) but also **524 cross-category joint references** (e.g., localizing both a truck and a bus in adjacent lanes within a single query). Meanwhile, no-target samples leverage real road landmarks in the image to construct deceptive counterfactual queries paired with all-empty masks, testing a model's ability to suppress false positives. Furthermore, **DroneRIS** expands the unique English vocabulary by **69.1%** over RIS-LAD (`1,708` vs. `1,010` words), incorporating rich descriptions of road structures and relative spatial orientations.
+
+| Comparison Dimension | RIS-LAD | DroneRIS (Ours) |
+| :--- | :---: | :---: |
+| **Upstream Image Source & Scale** | CO-Drone (2,104 images, `1080 × 1080`) | CO-Drone (2,082 images, `1080 × 1080`) |
+| **Viewpoints & Nighttime Scenes** | Low-altitude UAV viewpoint | `30°–90°` multi-angle variations, incl. nighttime scenes |
+| **Categories & Total Triplets** | 8 categories / 13,871 triplets | 8 categories / 10,851 triplets |
+| **Task Paradigm** | Conventional single-target RIS | Complex RIS (single-target + multi-target + no-target) |
+| **Single-Target Samples** | 13,871 (100.0%) | 7,595 (70.0%) |
+| **Multi-Target Samples (Same- / Cross-Cat.)** | 0 (0.0%) | 1,628 (15.0%; 1,104 same-cat. + 524 cross-cat.) |
+| **No-Target Samples (Empty Mask)** | 0 (0.0%) | 1,628 (15.0%) |
+
+<p align="center">
+  <img src="assets/droneris_fig1_stats.png" width="92%" alt="Figure 1: Sample task-type distribution and cross-category joint referring statistics"/>
+  <br/>
+  <em><b>Figure 1:</b> Comparison of sample task-type distributions between RIS-LAD and DroneRIS, along with cross-category joint referring statistics.</em>
+</p>
+
+<p align="center">
+  <img src="assets/droneris_fig2_samples.png" width="95%" alt="Qualitative sample comparison between RIS-LAD and DroneRIS"/>
+</p>
 
 ## Overview
 
