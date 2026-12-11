@@ -192,7 +192,7 @@ One JSONL record describes one image–expression pair and the referred instance
 Masks use background 0 and foreground 1 or 255. Image and mask dimensions must match. Paths are relative to `data.root`, or absolute. Check masks and source-video separation before training:
 
 ```bash
-python tools/check_data.py --root data/droneris \
+python -m miawnet.check_data --root data/droneris \
   --manifests annotations/train.jsonl annotations/val.jsonl annotations/test.jsonl \
   --require-video-ids
 ```
@@ -203,7 +203,7 @@ python tools/check_data.py --root data/droneris \
 Obtain trusted official referring annotations and COCO train2014 images, then convert them:
 
 ```bash
-python tools/convert_refcoco.py \
+python -m miawnet.convert_refcoco \
   --refs "downloads/refcoco/refs(unc).p" \
   --instances downloads/refcoco/instances.json \
   --images downloads/coco/train2014 \
@@ -217,15 +217,15 @@ For RefCOCO+, use its annotation files and `--output data/refcoco_plus`. The con
 ### 3. Train
 
 ```bash
-python train.py --config configs/droneris.yaml
+python -m miawnet.train --config configs/droneris.yaml
 ```
 
 The default recipe uses 480 × 480 images, 50 epochs, batch size 8, AdamW, weight decay 0.05, and a cosine learning rate from 3e-5 to 1e-6. No random data augmentation or auxiliary losses are applied. The checkpoint with the highest validation mIoU is saved as `best.pt`.
 
 ```bash
-python train.py --config configs/droneris.yaml --resume runs/droneris/last.pt
-python train.py --config configs/refcoco.yaml
-python train.py --config configs/refcoco_plus.yaml
+python -m miawnet.train --config configs/droneris.yaml --resume runs/droneris/last.pt
+python -m miawnet.train --config configs/refcoco.yaml
+python -m miawnet.train --config configs/refcoco_plus.yaml
 ```
 
 Training writes the resolved configuration, per-epoch metrics, `last.pt`, and `best.pt`. Resume restores the model, optimizer, scaler, and random states at an epoch boundary. Model, data, and training settings must match; runtime settings may change.
@@ -233,10 +233,10 @@ Training writes the resolved configuration, per-epoch metrics, `last.pt`, and `b
 ### 4. Evaluate
 
 ```bash
-python evaluate.py --checkpoint runs/droneris/best.pt \
+python -m miawnet.evaluate --checkpoint runs/droneris/best.pt \
   --manifest annotations/test.jsonl --output runs/droneris/test.json
 
-python evaluate.py --checkpoint runs/refcoco/best.pt \
+python -m miawnet.evaluate --checkpoint runs/refcoco/best.pt \
   --manifest annotations/testA.jsonl --output runs/refcoco/testA.json
 ```
 
@@ -245,7 +245,7 @@ The evaluator reports oIoU, mIoU, and P@0.5/0.7/0.9 as percentages. P@X uses `Io
 ### 5. Predict
 
 ```bash
-python predict.py --checkpoint runs/droneris/best.pt \
+python -m miawnet.predict --checkpoint runs/droneris/best.pt \
   --image scene.jpg --text "The white car next to the bus." \
   --output runs/demo/mask.png --overlay runs/demo/overlay.png
 ```
@@ -256,10 +256,10 @@ The binary mask and optional overlay retain the original image dimensions. Only 
 <summary><b>Run module ablations</b></summary>
 
 ```bash
-python train.py --config configs/ablations/baseline.yaml
-python train.py --config configs/ablations/mfie.yaml
-python train.py --config configs/ablations/afw.yaml
-python train.py --config configs/droneris.yaml --output runs/ablations/full
+python -m miawnet.train --config configs/ablations/baseline.yaml
+python -m miawnet.train --config configs/ablations/mfie.yaml
+python -m miawnet.train --config configs/ablations/afw.yaml
+python -m miawnet.train --config configs/droneris.yaml --output runs/ablations/full
 ```
 
 The same data and training defaults are used for all variants. `bash scripts/ablations.sh` runs them sequentially on Linux.
@@ -273,19 +273,22 @@ The same data and training defaults are used for all variants. `bash scripts/abl
 
 ```text
 MIAWNet/
+├── assets/                    # Dataset statistics and sample figures
 ├── configs/                   # Dataset and ablation configurations
 ├── src/miawnet/
 │   ├── models/                # Encoders, cross-modal attention, MFIE, AFW, decoder
 │   ├── data.py                # Image-expression-mask loader
 │   ├── losses.py              # BCE + Dice
 │   ├── metrics.py             # oIoU, mIoU, P@X
-│   └── engine.py              # Training, evaluation, checkpoint utilities
+│   ├── engine.py              # Training, evaluation, checkpoint utilities
+│   ├── train.py               # Training CLI entry point
+│   ├── evaluate.py            # Evaluation CLI entry point
+│   ├── predict.py             # Prediction CLI entry point
+│   ├── check_data.py          # Data audit CLI entry point
+│   └── convert_refcoco.py     # RefCOCO conversion CLI entry point
 ├── scripts/                   # Linux launch scripts
-├── tools/                     # Data audit and RefCOCO conversion
 ├── tests/                     # Numerical and integration checks
-├── train.py                   # Training entry point
-├── evaluate.py                # Evaluation entry point
-├── predict.py                 # Prediction entry point
+├── pyproject.toml
 ├── environment.yml            # Python 3.10 environment recipe
 ├── requirements.txt
 └── CITATION.cff
@@ -307,8 +310,8 @@ MIAWNet/
 
 ```bash
 python -m pip install -e ".[dev,refcoco]"
-ruff check src tests train.py evaluate.py predict.py tools
-ruff format --check src tests train.py evaluate.py predict.py tools
+ruff check src tests
+ruff format --check src tests
 pytest -q
 ```
 

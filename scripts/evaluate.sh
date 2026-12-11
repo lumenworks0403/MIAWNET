@@ -6,4 +6,4 @@ checkpoint="${1:-runs/droneris/best.pt}"
 manifest="${2:-annotations/test.jsonl}"
 if [[ $# -gt 0 ]]; then shift; fi
 if [[ $# -gt 0 ]]; then shift; fi
-python evaluate.py --checkpoint "$checkpoint" --manifest "$manifest" "$@"
+python -m miawnet.evaluate --checkpoint "$checkpoint" --manifest "$manifest" "$@"
