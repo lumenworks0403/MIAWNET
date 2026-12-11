@@ -23,8 +23,6 @@
 
 ## Construction of the DroneRIS Dataset and Its Relationship to Related Benchmarks
 
-> 📥 **Download Dataset:** [**Download DroneRIS.zip from Google Drive**](https://drive.google.com/file/d/19fPBB3EHeat7bckpau0UvSKN-OuWcg7P/view?usp=drive_link)
-
 <p align="center">
   <img src="assets/droneris_fig1_stats.png" width="92%" alt="Figure 1: Sample task-type distribution and cross-category joint referring statistics"/>
   <br/>
@@ -50,6 +48,8 @@ In terms of task paradigm and annotation content, **RIS-LAD** targets convention
 | **Single-Target Samples** | 13,871 (100.0%) | 7,595 (70.0%) |
 | **Multi-Target Samples (Same- / Cross-Cat.)** | 0 (0.0%) | 1,628 (15.0%; 1,104 same-cat. + 524 cross-cat.) |
 | **No-Target Samples (Empty Mask)** | 0 (0.0%) | 1,628 (15.0%) |
+
+> 📥 **Download Dataset:** [**Download DroneRIS.zip from Google Drive**](https://drive.google.com/file/d/19fPBB3EHeat7bckpau0UvSKN-OuWcg7P/view?usp=drive_link)
 
 ## Overview
 
